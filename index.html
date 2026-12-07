@@ -165,6 +165,40 @@
       .open-btn:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, white); outline-offset: 2px; }
       .open-btn svg { flex: none; }
 
+      /* ---------- Studio banner ---------- */
+      .studio-banner {
+        --accent: var(--gold);
+        position: relative;
+        display: flex; align-items: center; gap: 22px;
+        background: linear-gradient(120deg, color-mix(in srgb, var(--gold) 14%, var(--surface-2)), var(--surface) 62%);
+        border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--line));
+        border-radius: var(--radius);
+        padding: 26px 26px;
+        margin-bottom: 18px;
+        overflow: hidden;
+      }
+      .studio-banner::before {
+        content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+        background: var(--accent); opacity: 0.95;
+      }
+      .studio-banner::after {
+        content: ""; position: absolute; top: -80px; right: -60px;
+        width: 230px; height: 230px; border-radius: 50%;
+        background: var(--accent); opacity: 0.08; pointer-events: none;
+      }
+      .studio-banner .icon { width: 58px; height: 58px; border-radius: 16px; }
+      .studio-banner .banner-text { min-width: 0; }
+      .studio-banner h3 {
+        font-family: "Sora", sans-serif; font-size: clamp(20px, 3.4vw, 25px); font-weight: 800;
+        margin: 0; letter-spacing: -0.01em; line-height: 1.2;
+      }
+      .studio-banner p { margin: 7px 0 0; color: var(--text-2); font-size: 15.5px; line-height: 1.55; }
+      .studio-banner .open-btn { margin: 0 0 0 auto; flex: none; min-height: 52px; padding: 13px 24px; font-size: 15.5px; position: relative; z-index: 1; }
+      @media (max-width: 640px) {
+        .studio-banner { flex-direction: column; align-items: flex-start; gap: 16px; padding: 22px 18px 20px; }
+        .studio-banner .open-btn { margin: 0; width: 100%; }
+      }
+
       /* ---------- In development ---------- */
       .dev-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
       @media (min-width: 760px) { .dev-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -228,6 +262,21 @@
           <h2 id="live-heading">Live tools</h2>
           <p>Tap a tool to open it in a new tab</p>
         </div>
+
+        <!-- Jasim Studio banner -->
+        <article class="studio-banner">
+          <span class="icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></svg>
+          </span>
+          <div class="banner-text">
+            <h3>Jasim Studio &mdash; All Tools in One App</h3>
+            <p>Every tool inside one studio interface, arranged by category.</p>
+          </div>
+          <a class="open-btn" href="https://snkjosim246-ctrl.github.io/studio/" target="_blank" rel="noopener noreferrer">
+            Open the Studio
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+          </a>
+        </article>
 
         <div class="grid">
 
